@@ -16,6 +16,8 @@ const frames        = new Array(FRAME_COUNT);
 let currentFrame    = 0;
 let bgColor         = '#1A0500';
 let allLoaded       = false;
+let canvasW         = 0;
+let canvasH         = 0;
 
 // ── DOM refs ────────────────────────────────────────────
 const loader        = document.getElementById('loader');
@@ -62,12 +64,12 @@ function sampleBgColor(img) {
 // ── Canvas resize ─────────────────────────────────────
 function resizeCanvas() {
   const dpr = window.devicePixelRatio || 1;
-  const W   = canvasWrap.offsetWidth;
-  const H   = canvasWrap.offsetHeight;
-  canvas.width  = W * dpr;
-  canvas.height = H * dpr;
-  canvas.style.width  = W + 'px';
-  canvas.style.height = H + 'px';
+  canvasW = canvasWrap.offsetWidth;
+  canvasH = canvasWrap.offsetHeight;
+  canvas.width  = canvasW * dpr;
+  canvas.height = canvasH * dpr;
+  canvas.style.width  = canvasW + 'px';
+  canvas.style.height = canvasH + 'px';
   ctx.scale(dpr, dpr);
   drawFrame(currentFrame);
 }
@@ -79,8 +81,8 @@ function drawFrame(index) {
   const img = frames[index];
   if (!img || !img.complete) return;
 
-  const cw = canvasWrap.offsetWidth;
-  const ch = canvasWrap.offsetHeight;
+  const cw = canvasW;   // cached — no forced reflow
+  const ch = canvasH;
   const iw = img.naturalWidth;
   const ih = img.naturalHeight;
 
@@ -147,7 +149,7 @@ function loadFrames() {
 // ── Lenis smooth scroll ────────────────────────────────
 function initLenis() {
   const lenis = new Lenis({
-    duration:    1.2,
+    duration:    1.6,
     easing:      (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });
@@ -206,7 +208,7 @@ function initFrameScrub() {
         if (currentFrame % BG_SAMPLE_INTERVAL === 0 && frames[currentFrame]) {
           bgColor = sampleBgColor(frames[currentFrame]);
         }
-        requestAnimationFrame(() => drawFrame(currentFrame));
+        drawFrame(currentFrame);
       }
     }
   });
