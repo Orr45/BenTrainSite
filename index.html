@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Scout | בן שמר — אימון כדורסל אישי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-brand">FULL SCOUT</div>
+    <div class="loader-bar-wrap">
+      <div id="loader-bar"></div>
+    </div>
+    <div id="loader-percent">0%</div>
+  </div>
+
+  <!-- FIXED HEADER -->
+  <header class="site-header">
+    <div class="header-logo">FULL SCOUT</div>
+    <nav class="header-nav">
+      <a href="#scroll-container">אודות</a>
+      <a href="#scroll-container">אימונים</a>
+      <a id="nav-cta" href="https://wa.me/972500000000" target="_blank">הצטרף עכשיו</a>
+    </nav>
+  </header>
+
+  <!-- HERO STANDALONE -->
+  <section class="hero-standalone" id="hero">
+    <!-- Ben photo — inside hero so it fades with it; z-index 1 keeps it below hero text -->
+    <img class="hero-photo" src="Ben.png" alt="בן שמר" />
+    <div class="hero-inner">
+      <span class="hero-label">מאמן כדורסל אישי</span>
+      <h1 class="hero-heading">
+        <span class="word">FULL</span>
+        <span class="word">SCOUT</span>
+      </h1>
+      <p class="hero-tagline">בן שמר | עוזר מאמן בני הרצליה</p>
+      <div class="scroll-indicator">
+        <span>גלול למטה</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANVAS WRAP (right 2/3) -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- DARK OVERLAY -->
+  <div id="dark-overlay"></div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" id="marquee" data-scroll-speed="-30">
+    <div class="marquee-text">FULL SCOUT &bull; בני הרצליה &bull; 1 על 1 &bull; ליגה לאומית &bull; FULL SCOUT &bull; בני הרצליה &bull; 1 על 1 &bull; ליגה לאומית &bull; FULL SCOUT &bull; בני הרצליה &bull;</div>
+  </div>
+
+  <!-- SCROLL CONTAINER -->
+  <div id="scroll-container">
+
+    <!-- SECTION 1: Hook -->
+    <section class="scroll-section"
+             data-enter="1" data-leave="18" data-animation="slide-left">
+      <div class="section-inner">
+        <span class="section-label">001 / מוטיבציה</span>
+        <h2 class="section-heading">הגיע הזמן לשדרג את המשחק שלך</h2>
+        <p class="section-body">אם אתה שחקן שרוצה להגיע רחוק — האימון הנכון עושה את כל ההבדל.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: About Ben -->
+    <section class="scroll-section"
+             data-enter="14" data-leave="32" data-animation="fade-up">
+      <div class="section-inner">
+        <span class="section-label">002 / אודות</span>
+        <h2 class="section-heading">2 שנים בבני הרצליה</h2>
+        <p class="section-body">עוזר מאמן בבני הרצליה — אחת הקבוצות המובילות בליגה הלאומית. ניסיון מהשטח, ישירות אליך.</p>
+        <p class="section-note">ליגה לאומית &bull; אימון אישי &bull; פיתוח שחקנים</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Training Programs -->
+    <section class="scroll-section"
+             data-enter="28" data-leave="46" data-animation="rotate-in">
+      <div class="section-inner">
+        <span class="section-label">003 / תוכניות אימון</span>
+        <h2 class="section-heading">אימון 1 על 1 אישי</h2>
+        <p class="section-body">לשחקנים שרוצים להתקדם. עובדים על טכניקה, קריאת משחק, ובניית ביטחון עצמי על המגרש.</p>
+        <p class="section-note">כדרור &bull; הגנה &bull; זריקה &bull; חשיבה טקטית</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Stats (dark overlay) -->
+    <section class="scroll-section section-stats"
+             data-enter="42" data-leave="62" data-animation="stagger-up">
+      <div class="section-inner">
+        <span class="section-label">004 / נתונים</span>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-number" data-value="2" data-decimals="0">0</span>
+            <span class="stat-suffix">שנים</span>
+            <span class="stat-label">בליגה הלאומית</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="50" data-decimals="0">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">שחקנים אישיים</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="100" data-decimals="0">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">שעות אימון</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CTA (persist) -->
+    <section class="scroll-section section-cta"
+             data-enter="58" data-leave="100" data-animation="scale-up" data-persist="true">
+      <div class="section-inner">
+        <span class="section-label">005 / התחל</span>
+        <h2 class="section-heading">תתחיל לשחק ברמה הבאה</h2>
+        <p class="section-body">שלח הודעה ונקבע אימון ניסיון. אין מחויבות — רק כדורסל.</p>
+        <a class="cta-button" href="https://wa.me/972500000000" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          שלח הודעה בוואטסאפ
+        </a>
+      </div>
+    </section>
+
+  </div><!-- /scroll-container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
